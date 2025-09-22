@@ -1,9 +1,18 @@
-function renderBooks(filter) {
+let books;
+
+async function renderBooks(filter) {
   const booksWrapper = document.querySelector(".books");
 
+ booksWrapper.classList += ' books__loading'
+
+if(!books){
+  books = await getBooks();
+
+}
+
+ booksWrapper.classList.remove('books__loading')
   
 
-  const books = getBooks();
 
   if (filter === "LOW_TO_HIGH"){
     books.sort((a,b) => (a.salePrice || a.originalPrice) - (b.salePrice || b.originalPrice));
@@ -68,17 +77,19 @@ function filterBooks(event){
   renderBooks(event.target.value)
 }
 
-setTimeout(() =>{
-  renderBooks();
-}
-)
 
+
+setTimeout(() =>{
+   renderBooks();
+});
 
 
 
 // FAKE DATA
 function getBooks() {
-  return [
+  return new Promise((resolve) => {
+    setTimeout (() => {
+      resolve([
     {
       id: 1,
       title: "Crack the Coding Interview",
@@ -167,5 +178,8 @@ function getBooks() {
       salePrice: null,
       rating: 4.5,
     },
-  ];
+  ])
+    }, 1000)
+  })
+ console.log(getBooks)
 }
