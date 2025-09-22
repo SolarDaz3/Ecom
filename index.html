@@ -7,8 +7,9 @@
     <link rel="stylesheet" href="style.css">
     <script src="https://kit.fontawesome.com/a690b63af9.js" crossorigin="anonymous"></script>
     <script src="index.js"></script>
+    <script src="books.js"></script>
 </head>
-<body>
+<body id="books__body">
     <section id="landing">
         <nav>
             <div class="nav__container">
@@ -23,7 +24,7 @@
             <button class="btn__menu" onclick="openMenu()">
                 <i class="fa-solid fa-bars"></i>
             </button>
-            <div class="menu__backdrop">
+            <div class="menu__backdrop" style="visibility: hidden;">
                 <button class="btn__menu btn__menu--close" onclick="closeMenu()">
                     <i class="fa-solid fa-times"></i>
                 </button>
@@ -56,11 +57,11 @@
         </header>
     </section>
 
-    <main>
+    <main id="books__main">
         <section id="highlights">
             <div class="container">
                 <div class="row">
-                    <h2 class="section__title">Why choose <span class="blue"> Library?</span></h2>
+                    <h2 class="section__title ">Why choose <span class="blue"> Library?</span></h2>
                     <div class="highlight__wrapper">
                         <div class="highlight">
                             <div class="highlight__img">
